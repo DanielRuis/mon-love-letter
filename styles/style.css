@@ -1,0 +1,176 @@
+html{
+     overscroll-behavior: none;
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    font-family:'Courier New', Courier, monospace !important;
+    background: linear-gradient(0deg, #3b1422 0%, #772b37 100%);
+    color: #ffffff;
+    overflow-x: hidden;
+    overscroll-behavior: none;
+    scroll-behavior: smooth;
+    overflow-y: scroll;
+}
+main {
+    height: 100%;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+/* --- INICIO DEL ESTILO DEL SCROLL --- */
+.mouse-scroll {
+    width: 24px;
+    height: 45px;
+    border: 1px solid #ff98a7;
+    border-radius: 25px;
+    position: relative;
+    opacity: 0.8;
+    transition: opacity 0.35s;
+}
+
+.mouse-scroll:hover {
+    opacity: 1;
+    cursor:default;
+}
+
+/* La "rueda" del ratón */
+.mouse-scroll::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 5px;
+    background-color: #f36d81; 
+    border-radius: 50%;
+    animation: scroll-animation 3.8s infinite;
+}
+
+/* La Animación */
+@keyframes scroll-animation {
+    0% {
+        top: 10px;
+        opacity: 0;
+    }
+    5% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        top: 30px; /* Distancia que baja */
+        opacity: 0; /* Se desvanece al final */
+    }
+}
+/* --- FIN DEL ESTILO DEL SCROLL --- */
+/* --- INICIO ANIMACIÓN CORAZÓN --- */
+.bi-heart-fill {
+    animation: heartbeat 2s ease-in-out infinite;
+}
+@keyframes heartbeat {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+/*FIN DE ESTILO DEL CORAZÓN*/
+/*INICIO TYPEWRITER*/
+.typewriter::after {
+    content: "|";
+    animation: blink 0.75s step-end infinite;
+    margin-left: 5px;
+}
+
+@keyframes blink {
+    from, to { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Animación de latido para el corazón */
+.bi-heart-fill {
+    animation: heartbeat 1.5s ease-in-out infinite;
+    display: inline-block;
+    color: #ff4d6d; /* Un rosa suave que resalte sobre tu fondo */
+}
+
+#author {
+    opacity: 0; /* Invisible al inicio */
+    transition: opacity 1.5s ease-in; /* Aparece suavemente en 1.5 segundos */
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.7); /* Un poco más tenue que el poema */
+    margin-top: 20px;
+}
+
+.reveal-hidden {
+    opacity: 0;
+    transform: translateY(20px); /* Un pequeño desplazamiento hacia arriba */
+    transition: all 1.5s ease-in-out;
+    pointer-events: none; /* Evita clics accidentales antes de mostrarse */
+}
+
+.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+.letter-body p {
+    line-height: 1.8; /* Un poco más de espacio para que parezca hoja de papel */
+   
+
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive; /* Asegúrate de tener el link de Google Fonts */
+    color: #ffbdc7; 
+}
+.polaroid-card {
+    background: white;
+    padding: 15px 15px 30px 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.polaroid-card img {
+    width: 100%;
+    height: 22em; /* Ajusta según tus fotos */
+    object-fit: cover; /* Para que las fotos no se deformen */
+    filter: sepia(0.2); /* Un toque vintage sutil */
+}
+
+.polaroid-caption {
+    font-family: 'Dancing Script', cursive;
+    color: #333;
+    font-size: 1.2rem;
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* Variaciones de rotación para que parezcan naturales */
+.rotate-right {
+    transform: rotate(3deg);
+}
+
+.rotate-left {
+    transform: rotate(-3deg);
+}
+
+/* Efecto al pasar el ratón */
+.polaroid-card:hover {
+    transform: scale(1.1) rotate(0deg) !important;
+    z-index: 10;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+}
